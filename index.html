@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>今日のバズ4選｜毎日のSNSバズ投稿（共有版）</title>
+<meta name="description" content="2026年12月17日、TikTok・Instagram・X・Facebookで一番バズった投稿を1つずつ紹介。過去分も日付で見られます。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#eef0f4; --surface:#ffffff; --ink:#14161c; --muted:#5b6070;
+    --line:#d9dce4; --chip:#ffffff; --chip-ink:#2a2e3a;
+    --tiktok:#111318; --insta:#d62976; --x:#111318; --fb:#1877f2;
+    --accent:#ff3b5c; --shadow:0 10px 30px rgba(20,22,28,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1015; --surface:#191c24; --ink:#f2f3f7; --muted:#a7adbc;
+      --line:#2b2f3c; --chip:#191c24; --chip-ink:#e8eaf0;
+      --tiktok:#f2f3f7; --x:#f2f3f7; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.75; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:28px 18px 56px}
+
+  /* Header */
+  .dateline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:.86rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+  .dateline .live{display:inline-flex;align-items:center;gap:7px;color:var(--accent)}
+  .live i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  h1{
+    font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.12;margin:14px 0 10px;letter-spacing:.01em;
+  }
+  h1 .num{color:var(--accent)}
+  .lead{margin:0;max-width:42em;color:var(--muted);font-size:1.02rem}
+  .lead strong{color:var(--ink)}
+
+  /* Date archive */
+  .dates{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 0}
+  .dates-label{font-size:.82rem;font-weight:900;letter-spacing:.08em;color:var(--muted);margin-right:2px}
+  .dates button{
+    appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--chip-ink);
+    font:inherit;font-weight:900;font-size:.98rem;border-radius:14px;
+    padding:9px 16px;min-height:46px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  }
+  .dates button small{
+    font-size:.72rem;font-weight:900;color:#fff;background:var(--accent);
+    border-radius:999px;padding:1px 8px;line-height:1.6;
+  }
+  .dates button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* Filter */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+  .filters button{
+    appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--chip-ink);
+    font:inherit;font-weight:700;font-size:.92rem;border-radius:999px;
+    padding:8px 18px;min-height:40px;cursor:pointer;
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .dates button:focus-visible,.filters button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* Day sections */
+  .day[hidden]{display:none}
+  .day-title{
+    font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;
+    font-size:1.35rem;line-height:1.4;margin:0 0 16px;
+  }
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media (min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid.single{grid-template-columns:minmax(0,640px)}}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:22px 22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;
+  }
+  .card[hidden]{display:none}
+  .card-top{display:flex;align-items:center;gap:12px}
+  .badge{
+    width:46px;height:46px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;color:#fff;
+  }
+  .badge svg{width:26px;height:26px;display:block}
+  .badge-tiktok{background:#111318;box-shadow:3px 3px 0 #25f4ee,-3px -3px 0 #fe2c55}
+  .badge-instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+  .badge-x{background:#111318}
+  .badge-facebook{background:#1877f2}
+  @media (prefers-color-scheme: dark){.badge-x{box-shadow:inset 0 0 0 1.5px #3a3f4f}}
+  .platform{font-weight:900;font-size:1.05rem;line-height:1.3}
+  .rank{margin-left:auto;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.82rem;
+    border:1.5px solid currentColor;border-radius:999px;padding:2px 12px;white-space:nowrap}
+  .rank-tiktok,.rank-x{color:var(--tiktok)} .rank-instagram{color:var(--insta)} .rank-facebook{color:var(--fb)}
+  .author{font-size:.9rem;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+  .card h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;
+     font-size:1.42rem;line-height:1.4;margin:0}
+  .metrics{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:10px 0;
+  }
+  .metrics .label{font-size:.78rem;font-weight:900;letter-spacing:.08em;color:var(--accent)}
+  .metrics .value{font-weight:900;font-size:1.08rem}
+  p{margin:0}
+  .summary{font-size:.96rem}
+  .why{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:.93rem}
+  .why .label{display:block;font-size:.78rem;font-weight:900;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .source{margin-top:auto;padding-top:4px;font-size:.9rem}
+  .source a{
+    color:var(--ink);font-weight:700;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;min-height:36px;
+    border-bottom:2px solid var(--accent);padding-bottom:1px;
+  }
+  .source .name{color:var(--muted);font-weight:500}
+
+  .day-note{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.86rem;max-width:48em}
+  footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="dateline">
+    <span class="live"><i></i>2026年12月17日（木）時点</span>
+    <span>TikTok / Instagram / X / Facebook</span>
+  </div>
+  <h1>今日のバズ<span class="num">4</span>選</h1>
+  <p class="lead">各SNSでその日いちばん拡散した投稿を、<strong>1プラットフォームにつき1つ</strong>選びました。再生数・いいね数と、なぜバズったのかもあわせてどうぞ。過去分も日付を選んで見られます。</p>
+
+  <nav class="dates" aria-label="日付を選ぶ">
+    <span class="dates-label">日付</span>
+    <button type="button" data-date="2026-12-17" aria-pressed="true">12月17日（木）<small>最新</small></button>
+    <button type="button" data-date="2026-12-16" aria-pressed="false">12月16日（水）</button>
+    <button type="button" data-date="2026-12-15" aria-pressed="false">12月15日（火）</button>
+    <button type="button" data-date="2026-12-14" aria-pressed="false">12月14日（月）</button>
+    <button type="button" data-date="2026-12-13" aria-pressed="false">12月13日（日）</button>
+    <button type="button" data-date="2026-12-12" aria-pressed="false">12月12日（土）</button>
+  </nav>
+
+  <div class="filters" role="group" aria-label="プラットフォームで絞り込む">
+    <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+    <button type="button" data-filter="tiktok" aria-pressed="false">TikTok</button>
+    <button type="button" data-filter="instagram" aria-pressed="false">Instagram</button>
+    <button type="button" data-filter="x" aria-pressed="false">X</button>
+    <button type="button" data-filter="facebook" aria-pressed="false">Facebook</button>
+  </div>
+
+  <section class="day" data-day="2026-12-17" aria-label="2026年12月17日のバズ投稿一覧">
+    <h2 class="day-title">2026年12月17日（木）の4選</h2>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">今日の1位</span>
+        </div>
+        <div class="author">@donki_cp</div>
+        <h3>ドンキ紹介の小さなスタバ・ミニカップが話題</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">551.5万回再生・6618件のいいね</span></div>
+        <p class="summary">ドン・キホーテ公式アカウント@donki_cpが、小さくなったスターバックスのカップを紹介する動画を投稿した。ドンキ・MEGAドンキ・アピタ・ピアゴで先行発売される「スターバックス カフェモーメント ミニカップ」で、価格は税抜2,000円（税込2,160円）とされている。</p>
+        <div class="why"><span class="label">バズった理由</span>Endlessの集計で過去24時間に日本で最も再生された動画の1位となり、TikTokのトレンドフィードを通じて拡散した。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">今日の1位</span>
+        </div>
+        <div class="author">BRIGHTON BARBER・Robb Santos（@ro2blends）</div>
+        <h3>生え際悩む彼氏が別人級に大変身</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">2928万回以上再生・131万件以上いいね</span></div>
+        <p class="summary">生え際に悩む男性が、彼女の要望に合わせてイメチェンする様子を収めたInstagram動画が話題になっています。投稿したのはイギリスの「ブライトン・バーバー」で働く理容師・ロブさんで、美容師が見せた“答え”が注目を集めました。</p>
+        <div class="why"><span class="label">バズった理由</span>視聴者からは「大逆転すぎる」「別人じゃん」「顔まで変わってる」など驚きの声が相次ぎ、若返ったような仕上がりへの反響が拡散につながりました。</div>
+        <div class="source"><a href="https://news.yahoo.co.jp/articles/c1cf1ea1b2aef13327356e818859158d0aa6c0af" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.yahoo.co.jp</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">今日の1位</span>
+        </div>
+        <div class="author">@jiiiiiiiiico</div>
+        <h3>小さな指が選んだのは、どの爪？</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">42,822いいね</span></div>
+        <p class="summary">@jiiiiiiiiicoが12月16日1時16分に投稿した、赤いネイルと小さな指に注目する投稿です。12月15日21時から16日21時までに公開された人気ポストを対象にした12月16日夜のランキングで、1位に選ばれました。</p>
+        <div class="why"><span class="label">バズった理由</span>写真や動画の細部を見比べ、投稿者が気づいたものを探しながら楽しめる点が拡散につながったとみられます。同ランキングの選定5件の中で、確認時点で最も多いいいねを集めていました。</div>
+        <div class="source"><a href="http://poron-rooms.blogspot.com/2026/12/xtop51216.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">poron-rooms.blogspot.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="facebook">
+        <div class="card-top">
+          <span class="badge badge-facebook" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>
+          </span>
+          <span class="platform">Facebook</span>
+          <span class="rank rank-facebook">今日の1位</span>
+        </div>
+        <div class="author">@sydneytalker</div>
+        <h3>ピンク衣装のクリスマス強盗コントが話題</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">約190,000いいね</span></div>
+        <p class="summary">Sydney Talkerと仲間がピンクのドレスやクリスマス衣装を着て、失敗に終わるクリスマス強盗を演じたコント動画が話題になっている。約190,000いいねを集めたと紹介され、Facebookでの視聴も案内されている。</p>
+        <div class="why"><span class="label">バズった理由</span>ファンからは「pure Detty December comedy」と評されており、クリスマス衣装姿の可笑しさが笑いを誘って注目を集めた。</div>
+        <div class="source"><a href="https://africaworldreport.com.ng/blog/sydney-talker-zanele-dance-gwagon-man-trending-16-december-2026.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">africaworldreport.com.ng</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="day" data-day="2026-12-16" aria-label="2026年12月16日のバズ投稿一覧" hidden>
+    <h2 class="day-title">2026年12月16日（水）の3選</h2>
+    <p class="day-note">Facebook分はこの日のデータを取得できなかったため、TikTok・Instagram・Xの3件を掲載しています。</p>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">今日の1位</span>
+        </div>
+        <div class="author">@chocopla_osada</div>
+        <h3>ハイヒールおじさんとお友だちが843万再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">843.5万回再生・54.7万件のいいね</span></div>
+        <p class="summary">「ハイヒールおじさんとお友だち👠」と題し、#ハイヒールと#藤井隆のハッシュタグを付けた動画です。Endlessの集計では、過去24時間に日本のTikTokトレンドフィードで最も再生された動画として1位に入りました。</p>
+        <div class="why"><span class="label">バズった理由</span>過去24時間の日本ランキングで再生数1位となり、いいねも54.7万件集めたことから、多くの利用者に楽しんで拡散された投稿といえます。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">今日の1位</span>
+        </div>
+        <div class="author">@kenshomatsuda_4.5</div>
+        <h3>仮装した2歳娘のオバケ動画が1265万回再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">1265万回再生</span></div>
+        <p class="summary">ハロウィンの日に撮影された、2歳の女の子の動画がInstagramで話題になっています。オリジナルのオバケに仮装した女の子は「イタズラしちゃうぞ」と意気込んでいたはずが、まさかの展開になりました。動画を投稿したのは女の子のパパです。</p>
+        <div class="why"><span class="label">バズった理由</span>「可愛すぎて世界平和できそうなくらいの威力ある」「俺んちにもオバケ出てくれ」といった反響が寄せられ、その可愛さが多くの人を楽しませて拡散につながりました。</div>
+        <div class="source"><a href="https://news.livedoor.com/topics/detail/33064205/" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.livedoor.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">今日の1位</span>
+        </div>
+        <div class="author">しのだこうきさん（@kokishnd）</div>
+        <h3>昼寝を邪魔されたペンギンのヒナ動画に19万いいね</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">19万いいね</span></div>
+        <p class="summary">写真家のしのだこうきさんが、亜南極のフォークランド諸島で撮影したペンギンのヒナの動画をXに投稿した。「昼寝を邪魔されるジェンツーのヒナ」と題された動画には、19万ものいいねが集まった。</p>
+        <div class="why"><span class="label">バズった理由</span>踏まれる時の声やぬいぐるみのような毛並みが注目され、「神動画」「通知音にしたい」といった声が寄せられたため、多くの人が楽しんで拡散した。</div>
+        <div class="source"><a href="https://news.yahoo.co.jp/articles/a56a6cb1db00becbe4234cabdf1208f54855cd8a" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.yahoo.co.jp</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="day" data-day="2026-12-15" aria-label="2026年12月15日のバズ投稿一覧" hidden>
+    <h2 class="day-title">2026年12月15日（火）の4選</h2>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">今日の1位</span>
+        </div>
+        <div class="author">@hurouyi</div>
+        <h3>「#NumberRun」動画が日本で24時間最多再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">1197.7万回再生・31.7万いいね</span></div>
+        <p class="summary">@hurouyiの「#NumberRun」の動画が、2026年12月14日18時48分（UTC）時点で日本のTikTokトレンド1位となった。過去24時間で最も再生された動画として1197.7万回再生、31.7万件のいいねを記録し、サウンドには「original sound - ニャー」が使われている。</p>
+        <div class="why"><span class="label">バズった理由</span>日本の過去24時間のランキングで2位の948.4万回再生を上回って首位に立ち、トレンドフィードで最も多く再生されたことが拡散の大きさを示している。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">今日の1位</span>
+        </div>
+        <div class="author">@hacksbyviktoriia</div>
+        <h3>クリスマスの妖精のいたずらに賛否、2493万回再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">約2,493万回再生</span></div>
+        <p class="summary">@hacksbyviktoriiaが12月7日に投稿した、クリスマスの妖精のいたずらを扱うInstagramリールです。12月13日時点で約2,493万回再生され、12月13日のInstagramリールTOP5で1位となりました。</p>
+        <div class="why"><span class="label">バズった理由</span>クリスマスの妖精のいたずらという内容に対して賛否の反応が集まったことが、多くの視聴者の関心と拡散につながったと考えられます。</div>
+        <div class="source"><a href="http://poron-rooms.blogspot.com/2026/12/1213instagramtop55.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">poron-rooms.blogspot.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">今日の1位</span>
+        </div>
+        <h3>TWSの「Love Options」カバーが爆発的拡散</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">1476万件表示・引用投稿8万件突破</span></div>
+        <p class="summary">ボーイズグループTWSが12月12日に東京のMUFGスタジアムで開催された音楽フェスティバルに出演し、BESTieの『Love Options』をカバーした。本放送に先駆け、現地の観客が撮影した映像がSNSで拡散され、Xで1476万件の表示を記録した。</p>
+        <div class="why"><span class="label">バズった理由</span>リリースから13年を経て大ヒットした楽曲のカバーに爆発的な反響が寄せられ、引用投稿も8万件を突破した。単純な男女逆転ではない点が支持されたと報じられている。</div>
+        <div class="source"><a href="https://topics.smt.docomo.ne.jp/article/sportsseoulweb/entertainment/sportsseoulweb-165852" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">topics.smt.docomo.ne.jp</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="facebook">
+        <div class="card-top">
+          <span class="badge badge-facebook" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>
+          </span>
+          <span class="platform">Facebook</span>
+          <span class="rank rank-facebook">今日の1位</span>
+        </div>
+        <div class="author">ティムラズ・レジャバ駐日ジョージア大使</div>
+        <h3>ヴェルディ姿にカープ帽、大使の皇居ランが話題</h3>
+        <p class="summary">レジャバ大使は12月14日、弟と皇居ランをする様子をSNSに投稿した。東京ヴェルディのユニホームに広島東洋カープの帽子を合わせ、雨の中での意気込みとしてL'Arc～en～Cielの「READY STEADY GO」の一節も引用した。</p>
+        <div class="why"><span class="label">バズった理由</span>サッカー、野球、人気バンドの要素が一度に詰まった姿に「情報が渋滞」「どういう格好？（笑）」「すごい斬新」といった反応が集まった。各ジャンルのファンがそれぞれ反応し、ツッコミどころの多さが拡散につながった。</div>
+        <div class="source"><a href="https://thedigestweb.com/football/detail/id=123951" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">thedigestweb.com</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="day" data-day="2026-12-14" aria-label="2026年12月14日のバズ投稿一覧" hidden>
+    <h2 class="day-title">2026年12月14日（月）の4選</h2>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">今日の1位</span>
+        </div>
+        <div class="author">@googlejapan</div>
+        <h3>ボールペンの先でくろーむたちが踊りだした</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">771.9万回再生・1.6万いいね</span></div>
+        <p class="summary">@googlejapanの動画で、ボールペンの先にくろーむたちを映したらノリノリで踊りだした様子が紹介されている。キャプションでは「みんなも手元のペンでやってみて！」と呼びかけ、#Google #Chrome #くろーむのハッシュタグが付けられている。過去24時間に日本で最も再生されたTikTok動画として1位に挙げられている。</p>
+        <div class="why"><span class="label">バズった理由</span>手元のペンで誰でも試せる参加型の呼びかけが拡散につながり、過去24時間の日本で最多再生の動画となった。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">今日の1位</span>
+        </div>
+        <div class="author">@hacksbyviktoriia</div>
+        <h3>クリスマスの妖精のいたずらに賛否、約2493万回再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">約2,493万回再生</span></div>
+        <p class="summary">@hacksbyviktoriiaが12月7日00時34分（日本時間）に投稿した、クリスマスの妖精のいたずらを扱うInstagramリールです。12月13日時点で約2,493万回再生され、同日確認されたInstagramリールTOP5で1位に挙げられました。</p>
+        <div class="why"><span class="label">バズった理由</span>クリスマスの妖精のいたずらに対する賛否が分かれ、多くの反応を集めたことが拡散につながったとみられます。</div>
+        <div class="source"><a href="http://poron-rooms.blogspot.com/2026/12/1213instagramtop55.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">poron-rooms.blogspot.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">今日の1位</span>
+        </div>
+        <div class="author">@FutsunoKeionbu</div>
+        <h3>『ふつうの軽音部』アニメ化告知が話題に</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">137,201いいね・455返信</span></div>
+        <p class="summary">12月13日0時1分、@FutsunoKeionbuが『ふつうの軽音部』のTVアニメ化を投稿した。12月13日夜のXバズ投稿TOP5では1位となり、確認時点で137,201いいねと455件の返信がついていた。</p>
+        <div class="why"><span class="label">バズった理由</span>TVアニメ化の告知が同日の投稿の中で最も多い137,201いいねを集め、455件の返信も寄せられたことから、大きな注目を集めて拡散した。</div>
+        <div class="source"><a href="http://poron-rooms.blogspot.com/2026/12/xtop51213.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">poron-rooms.blogspot.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="facebook">
+        <div class="card-top">
+          <span class="badge badge-facebook" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>
+          </span>
+          <span class="platform">Facebook</span>
+          <span class="rank rank-facebook">今日の1位</span>
+        </div>
+        <h3>ナイジェリア牧師の熱い祈り動画がFacebookで拡散</h3>
+        <p class="summary">ナイジェリアの牧師Muyiwa Akogunが、屋外ステージで茶色の伝統衣装アグバダを着てマイクを持ち、ヨルバ語で大きな声で情熱的に祈る動画が話題になっている。短いクリップはFacebook、TikTok、Instagramで共有・再投稿され、国内外の数百万人のナイジェリア人の間で反応や議論を呼んでいる。</p>
+        <div class="why"><span class="label">バズった理由</span>熱い祈りの様子を切り取った短いクリップが次々に共有・再投稿され、多くの反応と議論を集めたため拡散した。</div>
+        <div class="source"><a href="https://naijaonpoint.com.ng/why-naija-pastor-muyiwa-akogun-is-trending/" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">naijaonpoint.com.ng</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="day" data-day="2026-12-13" aria-label="2026年12月13日のバズ投稿一覧" hidden>
+    <h2 class="day-title">2026年12月13日（日）の4選</h2>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">今日の1位</span>
+        </div>
+        <div class="author">@magician.gale</div>
+        <h3>誕生日ケーキを「一口だけ」食べる猫動画</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">568万回再生・27.8万いいね</span></div>
+        <p class="summary">Endlessの過去24時間ランキングで3位に入った、@magician.galeの猫動画です。投稿文は「Happy birthday. Just going to take one small bite on your cake.」で、#Remix #funny #catが付けられています。再生数は568万回、いいねは27.8万件に達しています。</p>
+        <div class="why"><span class="label">バズった理由</span>上位2件はPromoted Music表記の企業投稿でいいね数が比較的少ないのに対し、この動画は27.8万件のいいねを集めています。誕生日ケーキを一口だけ食べるという分かりやすい#funny #catのネタが、楽しんで拡散されたと考えられます。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">今日の1位</span>
+        </div>
+        <div class="author">Leo Park（@draw_vengers）</div>
+        <h3>小1から10年描き続けた少年の現在の作品が話題</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">690万回以上再生・36万件以上のいいね</span></div>
+        <p class="summary">韓国出身の若手アーティストLeo Parkさんが、小学校1年生のころから10年間毎日絵を描き続けた過程を紹介した動画がInstagramで話題になっています。冒頭では集中して街の風景をスケッチする様子が次々と紹介され、現在の作品へとつながる内容となっています。</p>
+        <div class="why"><span class="label">バズった理由</span>幼少期からの積み重ねと現在の作品に対する驚きが拡散につながりました。コメントでは「マジか」「こういう人を天才って呼ぶんだ」といった反応が寄せられています。</div>
+        <div class="source"><a href="https://news.yahoo.co.jp/articles/84a3d0c73d7c439cc1db8759fada40a9681fe505" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.yahoo.co.jp</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">今日の1位</span>
+        </div>
+        <div class="author">白須彩乃</div>
+        <h3>白須彩乃、ステージ写真のはみ肉に自ら反応</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">900万件表示超</span></div>
+        <p class="summary">アイドルグループMelty BeaRの白須彩乃が、ステージ上で歌っている写真をXに投稿し、腰を曲げた際にスカートのウエスト部分にお腹のお肉が乗っていることに「…？」と反応した。さらにその投稿を引用し、「どなたかこのお腹キレイに加工出来る方いませんか？」と呼びかけた。</p>
+        <div class="why"><span class="label">バズった理由</span>ステージ写真の思わぬ一枚に本人が自ら気づき、加工を呼びかけた率直な反応が注目され、多くの関心を集めたため。</div>
+        <div class="source"><a href="https://essai.mprepro.com/idol/shirasuayanohaminiku-melty-bear-aidoru-90664/" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">essai.mprepro.com</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="facebook">
+        <div class="card-top">
+          <span class="badge badge-facebook" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>
+          </span>
+          <span class="platform">Facebook</span>
+          <span class="rank rank-facebook">今日の1位</span>
+        </div>
+        <h3>ため池からコナン発見、約600万回表示</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">約600万回表示</span></div>
+        <p class="summary">鳥取市にあるため池から人気アニメ「名探偵コナン」のイラストが発見されたとして投稿されたSNSの画像が話題となっています。11日の夕方の時点でおよそ600万回表示されました。</p>
+        <div class="why"><span class="label">バズった理由</span>ため池から名探偵コナンのイラストが見つかったという意外な発見が注目を集め、多くの人に拡散されました。</div>
+        <div class="source"><a href="https://news.web.nhk/newsweb/na/nd-20261211de90352" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.web.nhk</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="day" data-day="2026-12-12" aria-label="2026年12月12日のバズ投稿一覧" hidden>
+    <h2 class="day-title">2026年12月12日（土）の4選</h2>
+    <div class="grid">
+
+      <article class="card" data-platform="tiktok">
+        <div class="card-top">
+          <span class="badge badge-tiktok" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 5.9-5.5v3.1c-1.5-.3-2.9.7-2.9 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-2.9V3h3.1z"/></svg>
+          </span>
+          <span class="platform">TikTok</span>
+          <span class="rank rank-tiktok">日本1位</span>
+        </div>
+        <div class="author">@magician.gale</div>
+        <h3>「ケーキを一口だけ」猫動画が日本1位</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">568万回再生・27.8万いいね</span></div>
+        <p class="summary">@magician.galeの動画は、「Happy birthday. Just going to take one small bite on your cake.」というキャプションに#Remix、#funny、#catが付けられている。2026年12月12日0時48分（UTC）時点の集計で、過去24時間に日本のTikTokトレンドフィードで最も再生された動画の1位となった。</p>
+        <div class="why"><span class="label">バズった理由</span>誕生日ケーキを「一口だけ」とする文言と猫・おもしろ系ハッシュタグの組み合わせが分かりやすく、笑いとして拡散したと考えられる。再生数だけでなく27.8万件のいいねも集めており、多くの視聴者に好意的に受け止められたことがうかがえる。</div>
+        <div class="source"><a href="https://endless.app/ja/radar/tiktok/japan" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">endless.app</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="instagram">
+        <div class="card-top">
+          <span class="badge badge-instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="platform">Instagram</span>
+          <span class="rank rank-instagram">この日の1位</span>
+        </div>
+        <div class="author">豆柴ちゃまると保護猫わさび（@chamaru0617）</div>
+        <h3>愛猫と愛犬のケンカをスロー再生した衝撃動画</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">429万回以上再生・約16万件いいね</span></div>
+        <p class="summary">柴犬の「ちゃまる」ちゃんと元保護猫の「わさび」くんの日常を発信しているInstagramアカウントが、2匹の激しいケンカをスローモーションにした動画を投稿した。スロー再生で判明した思いがけない事実が話題となり、記事執筆時点で429万回以上再生され、約16万件のいいねを獲得した。</p>
+        <div class="why"><span class="label">バズった理由</span>スロー再生で判明した思いがけない事実が笑いを誘い、「電車の中で必死に笑いをこらえました」「プロフェッショナル！」といった反応が寄せられて拡散した。</div>
+        <div class="source"><a href="https://news.mixi.jp/view_news.pl?id=9064977&amp;media_id=128" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">news.mixi.jp</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="x">
+        <div class="card-top">
+          <span class="badge badge-x" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg>
+          </span>
+          <span class="platform">X</span>
+          <span class="rank rank-x">この日の1位</span>
+        </div>
+        <div class="author">北海道暮らしの読みもの（@hokkaidodo_jp）</div>
+        <h3>札幌ライブカメラの路上プロポーズに世界が祝福</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">2400万回以上表示・25万いいね</span></div>
+        <p class="summary">Xアカウント「北海道暮らしの読みもの」が12月5日、札幌・狸小路の交差点ライブカメラに映ったプロポーズの当事者へ動画提供を呼びかけた。映像には歩道で片膝をつく男性と指輪を受け取る女性が映っており、台湾・桃園市在住の28歳のカップルが名乗り出た。</p>
+        <div class="why"><span class="label">バズった理由</span>ロマンチックなプロポーズの瞬間が偶然ライブカメラに残り、当事者を探す呼びかけが拡散したことで、世界中から祝福が集まったため。</div>
+        <div class="source"><a href="https://home.kingsoft.jp/news/news/mainichi/20261211k0000m310126000c.html" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">home.kingsoft.jp</span> ↗</a></div>
+      </article>
+
+      <article class="card" data-platform="facebook">
+        <div class="card-top">
+          <span class="badge badge-facebook" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg>
+          </span>
+          <span class="platform">Facebook</span>
+          <span class="rank rank-facebook">この日の1位</span>
+        </div>
+        <div class="author">bud wiser</div>
+        <h3>「バンダナ・ガール」車内新動画が320万回超再生</h3>
+        <div class="metrics"><span class="label">反響</span><span class="value">320万回再生超</span></div>
+        <p class="summary">昨年11月の動画がXで1億4000万回以上再生され話題になった「バンダナ・ガール」が、オートリキシャーではなく車内で撮影した4秒の新動画を投稿した。「again and again and again」というキャプションの動画は、すでに320万回以上再生されている。</p>
+        <div class="why"><span class="label">バズった理由</span>前回の乗り物から車への“アップグレード”に対してユーザーがユーモラスな反応を示し、再登場が注目を集めている。</div>
+        <div class="source"><a href="https://one18.ai/english/miscellaneous/viral-bandana-girl-returns-with-new-car-video-after-140-million-views-mce-1314102026" target="_blank" rel="noopener noreferrer">出典を見る <span class="name">one18.ai</span> ↗</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>各SNSの公式な全体ランキングは公開されていないため、トレンド集計や報道などの公開情報から、その日最も拡散した投稿を選んでいます。再生数・いいね数は出典記事の掲載時点の数字です。</p>
+    <p>このページは2026年12月17日時点の内容で、12月16日・12月15日・12月14日・12月13日・12月12日分も日付ボタンから見られます。12月16日分はFacebookの投稿を取得できなかったため、3件の掲載です。</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var dateButtons = document.querySelectorAll(".dates button");
+    var filterButtons = document.querySelectorAll(".filters button");
+    var days = document.querySelectorAll(".day");
+    var currentDate = "2026-12-17";
+    var currentFilter = "all";
+
+    function apply() {
+      days.forEach(function (day) {
+        var isCurrent = day.getAttribute("data-day") === currentDate;
+        day.hidden = !isCurrent;
+        var grid = day.querySelector(".grid");
+        grid.classList.toggle("single", currentFilter !== "all");
+        day.querySelectorAll(".card").forEach(function (card) {
+          card.hidden = currentFilter !== "all" &&
+            card.getAttribute("data-platform") !== currentFilter;
+        });
+      });
+    }
+
+    dateButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentDate = btn.getAttribute("data-date");
+        dateButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        apply();
+      });
+    });
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentFilter = btn.getAttribute("data-filter");
+        filterButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        apply();
+      });
+    });
+
+    apply();
+  })();
+</script>
+</body>
+</html>
